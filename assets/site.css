@@ -196,6 +196,55 @@ section.gap { margin-top: 96px; }
 .ru p { margin: 0; font-size: 17px; }
 .ru .btns { justify-content: flex-end; }
 
+/* ---------- страница уровня ---------- */
+.crumbs { font-size: 14px; color: var(--grey); margin: 2px 0 14px; }
+.crumbs a { color: var(--grey); text-decoration: none; } .crumbs a:hover { color: var(--ink); }
+.crumbs [aria-current] { color: var(--ink); }
+.lvl-hero { background: var(--c); color: var(--t); border-radius: 36px; padding: 64px 56px;
+  display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center; }
+.lvl-hero h1 { font-size: clamp(40px, 5.8vw, 76px); line-height: 1; margin: 0 0 20px; }
+.lvl-hero .lead { font-size: 19px; line-height: 1.5; margin: 0 0 32px; max-width: 34em; opacity: .92; }
+.lvl-facts { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 0; margin: 0 0 32px;
+  border-top: 1px solid color-mix(in srgb, var(--t) 40%, transparent); }
+.lvl-facts div { padding: 16px 28px 0 0; }
+.lvl-facts div + div { padding-left: 28px; border-left: 1px solid color-mix(in srgb, var(--t) 25%, transparent); }
+.lvl-facts dt { font-size: 14px; opacity: .8; }
+.lvl-facts dd { margin: 4px 0 0; font-size: 34px; line-height: 1; }
+.lvl-hero .btn { background: var(--t); color: var(--c); }
+.lvl-hero .btn:hover { background: #fff; color: var(--ink); }
+.lvl-stamp .stamp-wrap { --w: 250px; --r: 4deg; margin-right: 12px; }
+.lvl-stamp .stamp-wrap { filter: drop-shadow(0 .6em 1.2em rgba(0,0,0,.3)); }
+
+.syl { display: grid; grid-template-columns: minmax(220px, 300px) 1fr; gap: 24px 56px; margin-top: 0;
+  border-top: 1.5px solid var(--ink); padding: 28px 0 40px; }
+.syl-head { align-self: start; position: sticky; top: 20px; }
+.syl-no { margin: 0 0 6px; font-size: 14px; color: var(--grey); }
+.syl-head h2 { font-size: 30px; line-height: 1.1; margin: 0 0 10px; }
+.syl-head p:last-child { margin: 0; color: var(--grey); font-size: 16px; }
+.lessons { list-style: none; margin: 0; padding: 0; }
+.lessons li { display: grid; grid-template-columns: 52px 1fr; gap: 0 12px; padding: 18px 0; scroll-margin-top: 20px; }
+.lessons li + li { border-top: 1px solid var(--rule); }
+.lessons .ln { font-size: 28px; line-height: 1; color: var(--grey); padding-top: 2px; }
+.lessons h3 { font-size: 20px; line-height: 1.3; font-weight: 500; margin: 0 0 4px; }
+.lessons p { margin: 0; color: #3b3935; font-size: 16px; }
+.lessons p.topics { color: var(--grey); font-size: 15px; margin-bottom: 6px; }
+.free { display: inline-block; vertical-align: 3px; margin-left: 8px; padding: 2px 10px; border-radius: 999px;
+  background: var(--mint); color: var(--mint-ink); font-size: 13px; font-weight: 500; }
+
+.lv-nav { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 24px; }
+.lv-nav a { display: block; text-decoration: none; }
+.lv-nav .stamp-wrap { --w: 104px; margin: 0 0 14px 4px; transition: transform .2s; }
+.lv-nav a:hover .stamp-wrap { transform: rotate(-3deg) translateY(-4px); }
+.lv-nav span { display: block; font-size: 15px; color: var(--grey); }
+.lv-nav b { color: var(--ink); font-weight: 500; }
+.lv-nav [aria-current] span { color: var(--ink); }
+.lv-nav [aria-current] .stamp-wrap { --r: -4deg; }
+
+/* ссылка на программу уровня с главной */
+.lv h3 a { text-decoration: none; } .lv h3 a:hover { color: var(--orange); }
+.lv .more { display: inline-block; margin-top: 12px; font-size: 15px; color: #fff; text-underline-offset: 3px; }
+.lv .more:hover { color: var(--orange); }
+
 /* низ */
 .foot { margin: 88px 0 0; padding: 32px 0 56px; border-top: 1px solid var(--rule); color: var(--grey); font-size: 15px;
   display: flex; flex-wrap: wrap; gap: 14px 28px; justify-content: space-between; }
@@ -232,6 +281,15 @@ section.gap { margin-top: 96px; }
   .ru .btns { justify-content: flex-start; }
   .cta { padding: 56px 24px; border-radius: 28px; margin-top: 72px; }
   .nav .hide-s { display: none; }
+  .lvl-hero { grid-template-columns: 1fr; padding: 40px 24px; border-radius: 28px; gap: 8px; }
+  .lvl-stamp { order: -1; }
+  .lvl-stamp .stamp-wrap { --w: 150px; }
+  .lvl-facts { grid-template-columns: 1fr 1fr; }
+  .lvl-facts div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .syl { grid-template-columns: 1fr; padding-bottom: 24px; }
+  .syl-head { position: static; }
+  .lv-nav { grid-template-columns: repeat(3, 1fr); gap: 24px 12px; }
+  .lv-nav .stamp-wrap { --w: 88px; }
 }
 @media (max-width: 560px) {
   .lv-grid { grid-template-columns: 1fr; gap: 40px; }
