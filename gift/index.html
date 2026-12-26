@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вам подарили Chapter | Chapter</title>
+<meta name="description" content="Год английского в Chapter в подарок: установите приложение и впишите код в настройках.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F1F1F1">
+<meta property="og:title" content="Вам подарили год Chapter">
+<meta property="og:description" content="Английский с нуля до C1. Установите приложение и впишите код в настройках.">
+<meta property="og:image" content="https://chapterenglish.com/assets/og.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/prata.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  .gift-code { display:inline-block; margin:22px 0 8px; padding:18px 28px; border-radius:20px; background:#fff;
+    font-family:Prata, serif; font-size:clamp(26px, 7vw, 40px); letter-spacing:.02em; user-select:all; }
+  .gift-note { color:#656461; font-size:15px; margin-top:6px; min-height:1.4em; }
+  .gift-steps { text-align:left; max-width:460px; margin:28px auto 0; padding-left:1.2em; line-height:1.6; }
+  .gift-steps li + li { margin-top:6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand serif" href="/"><img src="/assets/icon.webp" alt="" width="36" height="36">Chapter</a>
+  </header>
+  <main>
+    <div class="page-head">
+      <h1 class="serif">Вам подарили год Chapter</h1>
+      <p>Английский с нуля до C1: все уровни открыты на год с того дня, как вы впишете код.</p>
+      <div id="code" class="gift-code" hidden></div>
+      <div id="note" class="gift-note"></div>
+      <div class="btns" style="justify-content:center;margin-top:20px">
+        <a id="open" class="btn" href="#">Открыть в приложении</a>
+        <a class="btn" href="https://apps.apple.com/app/chapter-english-learning/id6814235682?pt=128687068&amp;ct=site-gift&amp;mt=8">Скачать в App Store</a>
+      </div>
+      <ol class="gift-steps">
+        <li>Установите Chapter.</li>
+        <li>Откройте «Настройки» → «Ввести код подарка».</li>
+        <li>Впишите код – или нажмите «Открыть в приложении» на этом телефоне, код подставится сам.</li>
+      </ol>
+    </div>
+  </main>
+</div>
+<script>
+// Адрес сервера подарков (gift-server). Пустой – код не проверяем, только показываем.
+const СЕРВЕР = "";
+const код = (new URLSearchParams(location.search).get("c") || "").trim().toUpperCase();
+const место = document.getElementById("code"), заметка = document.getElementById("note"), открыть = document.getElementById("open");
+if (/^[A-Z0-9-]{8,16}$/.test(код)) {
+  место.textContent = код;
+  место.hidden = false;
+  открыть.href = "chapter://gift/" + encodeURIComponent(код);
+  if (СЕРВЕР) {
+    fetch(СЕРВЕР.replace(/\/$/, "") + "/gift/check?code=" + encodeURIComponent(код))
+      .then(r => r.json())
+      .then(({ status }) => {
+        заметка.textContent = {
+          ok: "Код действует – его можно активировать",
+          redeemed: "Этот код уже активирован",
+          expired: "Срок этого кода вышел",
+          voided: "Этот подарок отменён",
+          invalid: "Такого кода нет – проверьте ссылку",
+        }[status] || "";
+      })
+      .catch(() => {});
+  }
+} else {
+  открыть.hidden = true;
+  заметка.textContent = "В ссылке нет кода – попросите у того, кто дарит, сам код";
+}
+</script>
+</body>
+</html>
