@@ -12,13 +12,15 @@ $$('.card').forEach(c=>{let x=0,y=0,p;
  c.addEventListener('pointermove',e=>{if(!p)return;x=e.clientX-p[0];y=e.clientY-p[1];c.style.setProperty('--dx',x+'px');c.style.setProperty('--dy',y+'px')});
  for(const n of['pointerup','pointercancel'])c.addEventListener(n,()=>{p=null;c.classList.remove('drag')});
 });
-/* живой телефон */
-$$('.dev').forEach(d=>{const T=$$('.task',d),z=d.closest('.hero')||d;
-T.forEach((t,i)=>$$('button',t).forEach(b=>b.addEventListener('click',()=>{
- const say=t.querySelector('.say');if(t.dataset.end)return;
- if(!b.hasAttribute('data-ok')){b.classList.remove('no');void b.offsetWidth;b.classList.add('no');say.textContent='Не то. Попробуйте ещё раз';return}
- t.dataset.end=1;b.classList.add('yes');say.textContent='Верно!';d.querySelector('.prog s').style.setProperty('--pr',(i+1)/3*100+'%');
- setTimeout(()=>{t.hidden=true;T[i+1].hidden=false;if(i<2)d.querySelector('.cnt').textContent=(i+2)+'/3'},900)})));
+/* урок в телефоне: медленно листается сам; мышь над ним, палец или клавиатура – дальше листает человек.
+   На телефоне до первого касания урок не перехватывает прокрутку страницы. */
+$$('.les').forEach(l=>{let y=0,t=0,mine=false,see=false;
+ const take=()=>{mine=true;l.classList.add('on')};
+ l.addEventListener('pointerenter',e=>e.pointerType==='mouse'&&take());l.addEventListener('click',take);l.addEventListener('wheel',take,{passive:true});l.addEventListener('focus',take);
+ document.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'&&!l.contains(e.target))l.classList.remove('on')});
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const step=n=>{if(mine||!see)return;if(t)y+=Math.min(n-t,50)*.022;t=n;l.scrollTop=y;requestAnimationFrame(step)};
+ setTimeout(()=>new IntersectionObserver(([e])=>{see=e.isIntersecting;t=0;if(see)requestAnimationFrame(step)}).observe(l),1500);
 });
 /* липкие экраны уровней: переход по уровню считаем сами, у прилипшего блока якорь не срабатывает */
 $$('[data-pan]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const w=document.querySelector('.pans'),h=$$('.pan',w).slice(0,+a.dataset.pan).reduce((s,p)=>s+p.offsetHeight,0);scrollTo({top:w.getBoundingClientRect().top+scrollY+h})}));
