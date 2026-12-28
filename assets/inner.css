@@ -128,3 +128,5 @@ main:has(.tgs){overflow-x:clip}
 @media(prefers-reduced-motion:reduce){.ln li>div,.ln .lp{animation:none}}
 @media(min-width:821px) and (max-width:1080px){.ln .rope{display:none}.ln ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}.ln li,.ln li:nth-child(n){margin-top:72px;--r:0deg;--o:-46px}.ln li:nth-child(odd) .th{display:block}.ln .lp{top:-47px;width:24px;height:92px}.ln h3{font-size:28px}.ln img{height:190px}}
 @media(max-width:820px){.tgs{padding:0 0 64px}.ln{margin-top:20px}.ln .rope{display:none}.ln ul{grid-template-columns:minmax(0,1fr);gap:0}.ln li,.ln li:nth-child(n){margin-top:68px;--r:0deg;--o:-46px}.ln .th{display:block}.ln .lp{top:-47px;width:24px;height:92px}.ln li>div{--k:44px;padding:58px 22px 24px}.ln h3{font-size:28px}.ln p{font-size:16px;margin-top:10px}.ln img{height:190px;padding-top:20px}}
+/* «lezione 1» длиннее «урок 1» и «ders 1» */
+html:lang(it) .post .fl dt{width:max(68px,calc(84*var(--u)));white-space:nowrap}
