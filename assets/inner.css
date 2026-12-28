@@ -97,3 +97,6 @@ main .rw h2{font-size:calc(32*var(--u));line-height:1.12;letter-spacing:0;-webki
 @media(max-width:820px){.stp{padding:60px 0}.stp ol{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:26px}.stp li{min-height:0;padding:22px 22px 26px}.stp .n{font-size:52px}.stp h3{font-size:27px;padding-top:18px}}
 .pn8.gft{align-items:center;padding-bottom:calc(48*var(--u))}.pn8.gft .l{padding-bottom:0}
 @media(max-width:820px){.pn8.gft{padding-bottom:30px}.pn8.gft .l{padding-bottom:28px}}
+.stp+.rws{padding:0 0 calc(110*var(--u))}.rws>h2{color:#7B2C2C}.rwl{font-size:max(16px,calc(20*var(--u)));line-height:1.35;max-width:36em;margin:calc(18*var(--u)) 0 calc(36*var(--u))}
+.rw h3{font:400 calc(32*var(--u))/1.12 Prata,serif;-webkit-text-stroke:.6px;color:#7B2C2C;text-wrap:balance}
+@media(max-width:820px){.stp+.rws{padding:0 0 60px}.rwl{margin:16px 0 26px}.rw h3{font-size:26px}}
