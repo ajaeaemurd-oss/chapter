@@ -1,10 +1,10 @@
 {
 const $$=(s,r=document)=>[...r.querySelectorAll(s)];
-/* уровни: мышь открывает наведением, палец и клавиатура – нажатием; тексты уже лежат в странице */
+/* уровни: наведение мыши и клавиатура показывают уровень, нажатие ведёт на его страницу; тексты уже лежат в странице */
 $$('.lv').forEach(s=>{
  const b=$$('[data-i]',s),t=$$('.tx article',s),a=$$('.arch img',s),f=$$('.arch .nf',s),c=s.dataset.c.split(' ');
- const go=i=>{b.forEach((e,k)=>{e.classList.toggle('on',k===i);e.setAttribute('aria-pressed',k===i)});t.forEach((e,k)=>e.classList.toggle('on',k===i));a.forEach((e,k)=>e.classList.toggle('on',k===i));f.forEach((e,k)=>e.classList.toggle('on',k===i));s.style.setProperty('--p',c[i].slice(0,7));s.style.setProperty('--d',c[i].slice(7))};
- b.forEach((e,i)=>{e.addEventListener('pointerenter',v=>v.pointerType==='mouse'&&go(i));e.addEventListener('click',()=>go(i))});
+ const go=i=>{b.forEach((e,k)=>{e.classList.toggle('on',k===i)});t.forEach((e,k)=>e.classList.toggle('on',k===i));a.forEach((e,k)=>e.classList.toggle('on',k===i));f.forEach((e,k)=>e.classList.toggle('on',k===i));s.style.setProperty('--p',c[i].slice(0,7));s.style.setProperty('--d',c[i].slice(7))};
+ b.forEach((e,i)=>{e.addEventListener('pointerenter',v=>v.pointerType==='mouse'&&go(i));e.addEventListener('focus',()=>go(i))});
 });
 /* карточки можно растащить мышью */
 $$('.card').forEach(c=>{let x=0,y=0,p;

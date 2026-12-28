@@ -279,7 +279,7 @@ main h2{font-size:calc(80*var(--u));line-height:.9375;letter-spacing:-.01em;-web
 .lv .l{padding:0;justify-content:space-between;gap:calc(40*var(--u))}
 .lv h2{font-size:calc(80*var(--u));line-height:.9375}.lv h2 span{display:block;color:#F5CE4B;margin-top:calc(2*var(--u))}
 .lv .tx{margin-top:calc(40*var(--u))}.lv .tx p{font-size:max(16px,calc(20*var(--u)));line-height:1.3;max-width:23.4em;margin:0;color:var(--p)}
-.lv .keys{gap:0;margin:0}.lv .key{height:calc(92*var(--u));font-size:calc(32*var(--u));padding-top:calc(14*var(--u));border-color:var(--p);color:var(--p);-webkit-text-stroke:.6px}.lv .key+.key{margin-left:-2px}.lv .key.on{color:var(--d)}
+.lv .keys{gap:0;margin:0}.lv .key{height:calc(92*var(--u));font-size:calc(32*var(--u));padding-top:calc(14*var(--u));border-color:var(--p);color:var(--p);-webkit-text-stroke:.6px}.lv .key+.key{margin-left:-2px}.lv .key.on{color:var(--d)}.lv a.key{display:flex;align-items:center;justify-content:center;text-decoration:none}
 .lv .arch{height:calc(510*var(--u))}.lv .arch img{left:3.7%;width:92.6%;height:58.8%;bottom:18%}
 .nf{position:absolute;inset:0;visibility:hidden;opacity:0;color:var(--d);transition:opacity .3s}.nf.on{visibility:visible;opacity:1}
 .nf b{position:absolute;left:0;right:0;top:calc(72*var(--u));text-align:center;font:400 calc(32*var(--u))/.85 Prata,serif;-webkit-text-stroke:.6px}
