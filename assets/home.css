@@ -399,3 +399,11 @@ html:lang(es) .soon{text-align:center;justify-content:center}
 @media(max-width:820px){html:lang(es) .hero h1{font-size:min(13vw,calc((100vw - 76px)/7.35))}html:lang(es) .facts{column-gap:26px}}
 @media(max-width:400px){html:lang(es) main :is(.intro,.lh,.pn8,.post) :is(.btn8,.cta){font-size:18px;padding-left:20px;padding-right:20px}html:lang(es) .facts dd{font-size:clamp(26px,8vw,32px)}}
 @media(max-width:359px){html:lang(es) main .post .cta{font-size:16px;padding-left:16px;padding-right:16px}}
+/* шапка едет со страницей: обёртка .stage не ограничивает её, поэтому липнет внутри всего main; --bar – сколько места она занимает сверху */
+:root{--gap:32px;--bar:124px}
+.stage{display:contents}
+.stage .top{position:sticky;top:var(--gap);margin-top:64px;transition:box-shadow .25s var(--ease)}
+.stage .top.up{box-shadow:0 10px 30px rgba(43,30,92,.14)}
+html{scroll-padding-top:var(--bar)}
+@media(max-width:820px){:root{--gap:20px;--bar:94px}.stage .top{margin-top:44px}}
+@media(max-height:480px){.stage .top{position:relative;top:0}:root{--bar:24px}}

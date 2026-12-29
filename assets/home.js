@@ -2,6 +2,8 @@
 const $$=(s,r=document)=>[...r.querySelectorAll(s)];
 /* выбор языка закрывается нажатием мимо и клавишей Esc */
 $$('.lng').forEach(l=>{document.addEventListener('click',e=>{if(!l.contains(e.target))l.open=false});l.addEventListener('keydown',e=>{if(e.key==='Escape'&&l.open){l.open=false;l.querySelector('summary').focus()}})});
+/* шапка прилипла – под ней мягкая тень, чтобы белое не сливалось с белым */
+$$('.stage .top').forEach(h=>{const go=()=>h.classList.toggle('up',scrollY>40);addEventListener('scroll',go,{passive:true});go()});
 /* уровни: наведение мыши и клавиатура показывают уровень, нажатие ведёт на его страницу; тексты уже лежат в странице */
 $$('.lv').forEach(s=>{
  const b=$$('[data-i]',s),t=$$('.tx article',s),a=$$('.arch img',s),f=$$('.arch .nf',s),c=s.dataset.c.split(' ');
