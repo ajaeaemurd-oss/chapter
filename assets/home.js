@@ -1,3 +1,16 @@
+/* посещения: GoatCounter без cookie. Код – имя аккаунта, <код>.goatcounter.com; пока пусто, ничего не отправляется.
+   Чужой скрипт не берём: он шлёт адрес целиком, а в /gift/?c=… лежит код подарка. Отсюда уходит только путь без «?…»,
+   сайт-источник, ширина экрана и метка нажатой кнопки «скачать» */
+(()=>{const код='chapterenglish';
+ if(!код||location.hostname!=='chapterenglish.com'||navigator.webdriver||!navigator.sendBeacon)return;
+ const send=o=>navigator.sendBeacon(`https://${код}.goatcounter.com/count?`+new URLSearchParams({...o,s:screen.width,rnd:Math.random().toString(36).slice(2,7)}));
+ const page=()=>{let r='';try{const u=new URL(document.referrer);if(u.hostname!==location.hostname)r=u.origin+u.pathname}catch{}
+  send({p:location.pathname.replace(/index\.html$/,''),t:document.title,r})};
+ if(document.visibilityState==='visible')page();else document.addEventListener('visibilitychange',page,{once:true});
+ const get=e=>{const a=e.target.closest?.('a[href*="apps.apple.com"],a[href*="play.google.com"]');if(!a||e.button>1)return;
+  const u=new URL(a.href);send({p:'download '+(u.hostname.startsWith('play')?'android ':'ios ')+(u.searchParams.get('ct')||'site'),t:location.pathname,e:true})};
+ document.addEventListener('click',get);document.addEventListener('auxclick',get);
+})();
 {
 const $$=(s,r=document)=>[...r.querySelectorAll(s)];
 /* выбор языка закрывается нажатием мимо и клавишей Esc */
